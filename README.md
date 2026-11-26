@@ -1,54 +1,81 @@
-# 🍳 Recipe Vault - iOS Native Recipe Manager
+<div align="center">
 
-[![Swift](https://img.shields.io/badge/Swift-F54A2A?style=flat&logo=swift&logoColor=white)](https://developer.apple.com/swift/)
-[![iOS](https://img.shields.io/badge/iOS-000000?style=flat&logo=apple&logoColor=white)](https://developer.apple.com/ios/)
-[![Firebase](https://img.shields.io/badge/Firebase-a08021?style=flat&logo=firebase&logoColor=ffcd34)](https://firebase.google.com/)
-[![Architecture](https://img.shields.io/badge/Architecture-MVVM%20%2B%20Clean-3982CE?style=flat)](https://developer.apple.com/documentation/uikit/architectures)
+# 🍳 RecipeVault
 
-Recipe Vault is a native iOS application designed for personalized meal management and smart recipe discovery. Developed as a high-standard engineering project, it emphasizes formal software development lifecycle (SDLC) practices, robust database modeling, and clean system architecture.
+**An iOS recipe app: discover dishes from TheMealDB, write your own recipes, and organize everything into collections you can share.**
 
----
+![Swift](https://img.shields.io/badge/swift-F54A2A?style=flat&logo=swift&logoColor=white)
+![SwiftUI](https://img.shields.io/badge/SwiftUI-0D96F6?style=flat&logo=swift&logoColor=white)
+![iOS](https://img.shields.io/badge/iOS-000000?style=flat&logo=apple&logoColor=white)
+![Firebase](https://img.shields.io/badge/firebase-a08021?style=flat&logo=firebase&logoColor=ffcd34)
 
-## 📌 Project Context & Metadata
+</div>
 
-| Attribute | Details |
-| :--- | :--- |
-| 🎓 Institution | Universitas Ciputra Surabaya |
-| 🚀 Academic Timeline | Semester 4 - Final Project for Software Engineering |
-| 📅 Development Period | April 2026 - June 2026 |
-| 👥 Team Size | 4 Developers |
-| 💻 Platform | Native iOS (Swift) |
+> Software Engineering final project (Semester 4) at **Universitas Ciputra Surabaya** · Apr – Jun 2026 · Team of 4
 
----
+## Overview
 
-## 🛠️ Engineering & Methodology
+RecipeVault combines a public recipe catalog with a personal cookbook. Users browse thousands of recipes from [TheMealDB](https://www.themealdb.com/), save their own recipes with photos, and group recipes into public or private collections that other users can discover. The project was planned with a software requirements specification, UML diagrams (use case, sequence, class), and a test plan.
 
-This project was built from the ground up prioritizing structural integrity and system reliability:
+## Features
 
-- SDLC & Documentation: Authored a comprehensive Software Requirements Specification (SRS) document alongside rigorous UML diagrams (Use Case, Sequence, and Class Diagrams) to thoroughly map system boundaries and data mutations before writing a single line of code.
-- Quality & Standards: Enforced strict enterprise-grade coding conventions. The development phase was tightly coupled with a formal Test Plan to ensure high code maintainability, minimize regression issues, and guarantee long-term stability.
+- **Home**: recipe of the day and a feed you can filter by category
+- **Search**: search TheMealDB recipes (results are cached in memory) or browse public collections from other users
+- **Recipe detail**: ingredients and step-by-step instructions in separate tabs
+- **My Recipes**: create, edit, and delete your own recipes with a photo; long-press a card for quick edit or delete
+- **Collections**: create public or private collections and add recipes from TheMealDB or your own
+- **Favorites and profiles**: favorite recipes, edit your profile picture, and view other users' public collections
+- **Authentication**: email and password sign-up and login with Firebase Auth
 
----
+Photos are resized and compressed to JPEG, then stored as Base64 strings in Firestore, so the app needs no separate file storage.
 
-## 🚀 Technical Features & Logic
+## Tech Stack
 
-### 🌐 Third-Party Integration
-- TheMealDB API: Seamlessly integrated the API wrapper to fetch, filter, and stream global recipe networks dynamically, providing an expansive and seamless search interface for end-users.
+| | |
+| --- | --- |
+| Language | Swift |
+| UI | SwiftUI |
+| Backend | Firebase Authentication, Cloud Firestore, App Check |
+| External API | TheMealDB |
+| Architecture | MVVM with services and repositories behind protocols |
+| Testing | XCTest with mock repositories |
 
-### 🗄️ Relational Data & Persistence Logic
-- Core CRUD Engine: Engineered a dependable pipeline for creating, reading, updating, and deleting personalized user-generated recipes and custom dietary collections.
-- Complex Relations: Implemented optimized conditional queries to resolve asynchronous relational logic between standard catalog items and dynamic individual user "Favorite" flags.
+## Architecture
 
-### ⚙️ System Architecture & Optimization
-- MVVM + Clean Architecture: Divided the codebase into strict logical layers (Presentation, Domain, and Data) to maintain decoupled structures and ensure mockable testing environments.
-- Binary Storage Optimization: Created a custom Base64 image compression utility that pre-processes user-uploaded media files before shipping them over network sockets, successfully reducing overall payload overhead and optimizing Cloud Firestore storage allocation.
+Views talk to ViewModels, which call Services; Services use Repositories that wrap Firebase and TheMealDB. Every service and repository has a protocol, so tests can swap in mocks.
 
----
+```text
+RecipeVault/
+├── Views/          # Home, Search, My Recipes, Collections, and Profile tabs
+├── ViewModels/     # Screen state and actions
+├── Services/       # Business logic (auth, recipes, collections, profile, cache)
+├── Repositories/   # Firebase Auth, Firestore, and TheMealDB access
+├── Models/         # Recipe, Collection, Favorite, User, TheMealDB responses
+├── Enums/          # Auth mode, tabs, visibility
+└── Helper/         # Base64 image encoding
+RecipeVaultTests/   # Unit tests and mock repositories
+```
 
-## 💻 Tech Stack
+Firestore collections: `users`, `recipes`, `collections`, `collection_recipes`.
 
-- Language: Swift
-- UI Framework: UIKit / SwiftUI
-- Architecture: MVVM + Clean Architecture
-- Database & Backend: Google Cloud Firestore
-- Remote API: TheMealDB API REST Endpoints
+## Getting Started
+
+Requires a Mac with **Xcode 26** (the deployment target is iOS 26).
+
+```bash
+git clone https://github.com/WesleyGoey/RecipeVault.git
+open RecipeVault/RecipeVault.xcodeproj
+```
+
+Xcode fetches the Firebase SDK through Swift Package Manager. Select an iOS simulator and press **Run**.
+
+The repository includes the team's `GoogleService-Info.plist`. To use your own Firebase project, replace that file, then enable **Email/Password** sign-in and **Cloud Firestore** in the Firebase console.
+
+## Team
+
+| Member | Contributions |
+| --- | --- |
+| [@WesleyGoey](https://github.com/WesleyGoey) | Recipe CRUD (service, repository, ViewModel, screens), collection CRUD, Firestore repository, mock repositories, code documentation |
+| [@Sean-230](https://github.com/Sean-230) | Home, search, profile, and collection screens |
+| [@nikiwoi](https://github.com/nikiwoi) | Collection screens and ViewModels |
+| [@fenrir871](https://github.com/fenrir871) | Auth and profile tab, favorites |
